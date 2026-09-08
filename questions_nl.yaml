@@ -1,0 +1,261 @@
+questions:
+
+  - category: BESS
+    question: "Wat is de vereiste voor MyFlex BESS ex ante (vaste gegarandeerde opbrengst) valorisatie?"
+    answer: "Een SmartKit — andere EMS-systemen worden niet geaccepteerd voor ex ante"
+    options:
+      - "Een SmartKit — andere EMS-systemen worden niet geaccepteerd voor ex ante"
+      - "Elk EMS dat geïntegreerd is met Powernaut"
+      - "Er moet een Green4You-financieringscontract zijn"
+      - "Minimaal 500 kWh geïnstalleerde batterijcapaciteit"
+    explanation: "Ex ante vereist dat Luminus alle BESS-operaties volledig kan controleren en verifiëren via Powernaut. Alleen SmartKit biedt momenteel dat niveau van verifieerbaarheid."
+
+  - category: BESS
+    question: "Wat is Artikel 7b in het MyFlex BESS ex ante addendum?"
+    answer: "Luminus kan de vaste compensatie herzien als het verbruik van de klant meer dan 20% afwijkt van de simulatiebasis"
+    options:
+      - "Luminus kan de vaste compensatie herzien als het verbruik van de klant meer dan 20% afwijkt van de simulatiebasis"
+      - "De klant kan de contractuele verplichting na 2 jaar zonder boete beeindigen"
+      - "Luminus garandeert een minimale peak shaving-reductie van 20%"
+      - "De opbrengst wordt elk jaar automatisch aangepast aan de compressie van de PICASSO-markt"
+    explanation: "Jaarlijkse controle in januari. De eigen laad-/ontlaadvolumes van de batterij worden uitgesloten van de afwijkingsberekening. Marktprijzen blijven vast aan de originele simulatiewaarden — geen voordeel of nadeel door marktevolutie."
+
+  - category: BESS
+    question: "Hoe lang duurt de operationele lease van Green4You voor BESS-financiering?"
+    answer: "7 jaar, daarna wordt de BESS eigendom van de klant"
+    options:
+      - "7 jaar, daarna wordt de BESS eigendom van de klant"
+      - "5 jaar met een optionele verlenging van 2 jaar"
+      - "10 jaar met een koopoptie"
+      - "Minimaal 3 jaar, variabele verlenging"
+    explanation: "Green4You BESS-financiering is beschikbaar voor projecten vanaf €500.000. Vaste jaarlijkse vergoeding voor 7 jaar, daarna wordt de eigendom overgedragen aan de klant."
+
+  - category: BESS
+    question: "Vraagt Luminus kosten voor de energie die in of uit de batterij van een klant gaat?"
+    answer: "Nee — laden en ontladen worden geneutraliseerd op de elektriciteitsfactuur"
+    options:
+      - "Nee — laden en ontladen worden geneutraliseerd op de elektriciteitsfactuur"
+      - "Ja — laadtarieven worden gefactureerd aan de Belpex WA-prijs"
+      - "Alleen injectie naar het net wordt gefactureerd"
+      - "Ja, maar alleen voor energie die van het net komt, niet voor PV-energie"
+    explanation: "Netwerkkosten kunnen nog stijgen (in rekening gebracht door de netbeheerder), maar de energie die in of uit de batterij gaat verschijnt niet op de Luminus energiefactuur."
+
+  - category: BESS
+    question: "Een klant heeft 100% van zijn verwachte consumptie in Lumiblock aangevinkt. Heeft een BESS nog financiële waarde?"
+    answer: "Ja — de werkelijke consumptie wordt altijd gefactureerd aan de Belpex WA-prijs, ongeacht de clickpositie; een BESS verschuift consumptie naar goedkope uren en verlaagt die WA"
+    options:
+      - "Ja — de werkelijke consumptie wordt altijd gefactureerd aan de Belpex WA-prijs, ongeacht de clickpositie; een BESS verschuift consumptie naar goedkope uren en verlaagt die WA"
+      - "Nee — het volledige volume wordt afgewikkeld tegen de vaste clickprijs, dus optimalisatie van de prijsvorm heeft geen effect"
+      - "Slechts gedeeltelijk — de BESS kan de clicksettlement beïnvloeden op het gedeelte dat nog niet is aangevinkt"
+      - "Alleen als de klant ook een PV-installatie heeft om zelfverbruik te verminderen"
+    explanation: "Click = hedge het prijsniveau (financiële positie, onafhankelijk van de vorm van consumptie). BESS = optimaliseert de prijsvorm. De clicksettlementformule (Clicked MWh × (Click Price – Belpex AA)) wordt niet beïnvloed door batterijgebruik."
+
+  - category: BESS
+    question: "Welke peak shaving-garantie biedt Luminus met een BESS?"
+    answer: "De batterij maakt de piek niet erger — ze laadt niet op het moment dat een piek wordt bereikt. Er is geen omzetgarantie."
+    options:
+      - "De batterij maakt de piek niet erger — ze laadt niet op het moment dat een piek wordt bereikt. Er is geen omzetgarantie."
+      - "Een minimale piekvermindering van 15% is contractueel gegarandeerd"
+      - "Volledige piekverwerking tot de contractuele aansluitcapaciteit is gegarandeerd"
+      - "Opbrengst uit capacitair tariefbesparing is gegarandeerd voor de eerste 3 jaar"
+    explanation: "Luminus gebruikt historische verbruiksgegevens om pieken te voorspellen en bereidt de batterij daarop voor, maar marktdynamiek betekent dat werkelijke besparingen niet gegarandeerd kunnen worden."
+
+  - category: BESS
+    question: "Een MyFlex BESS ex ante contract dekt 2026–2027. De batterij wordt in april 2026 geïnstalleerd. Hoe lang ontvangt de klant de overeengekomen compensatie?"
+    answer: "20 maanden — vanaf installatie (april 2026) tot einde 2027 (31/12/2027)"
+    options:
+      - "20 maanden — vanaf installatie (april 2026) tot einde 2027 (31/12/2027)"
+      - "24 maanden — volledig 2026 en 2027 ongeacht installatieperiode"
+      - "Alleen vanaf 1 januari 2027 — het eerste volledige kalenderjaar"
+      - "Vanaf april 2026 automatisch verlengd om het uitstel te compenseren"
+    explanation: "Contracten eindigen altijd op 31/12/20XX. Als ze halverwege het jaar worden geïnstalleerd, krijgt de klant een pro-rata periode tot het contract eindoordeel."
+
+  - category: BESS
+    question: "Wat is de Finder's Fee voor BESS-installateurs die een niet-Luminus-klant doorverwijzen naar Luminus?"
+    answer: "€250 voor <1 GWh jaarvolume; €400 voor 1–5 GWh; €500 voor >5 GWh"
+    options:
+      - "€250 voor <1 GWh jaarvolume; €400 voor 1–5 GWh; €500 voor >5 GWh"
+      - "Vaste €500 per doorverwezen klant, ongeacht omvang"
+      - "1% van de jaarlijkse commodity-opbrengst voor het eerste jaar"
+      - "€100 per contractjaar (bijv. €200 voor een 2-jarig contract)"
+    explanation: "Finder's Fee hangt af van het jaarlijkse commodityvolume van de klant (offtake + injectie), omdat commoditymarge de belangrijkste waardebron voor Luminus is."
+
+  - category: Groene certificaten & GOO
+    question: "Wat gebeurt er met GOO's (Guarantees of Origin) wanneer een BESS op een site met PV of wind wordt geïnstalleerd?"
+    answer: "De site verlaat alle GOO's — de BESS kan van het net laden en opnieuw injecteren, waardoor onmogelijk is vast te stellen welk deel van de geïnjecteerde elektriciteit groen is"
+    options:
+      - "De site verlaat alle GOO's — de BESS kan van het net laden en opnieuw injecteren, waardoor onmogelijk is vast te stellen welk deel van de geïnjecteerde elektriciteit groen is"
+      - "GOO's blijven bestaan, maar zijn beperkt tot de naamplaatcapaciteit van PV/wind"
+      - "GOO's worden alleen geschorst tijdens de uren waarin de BESS van het net laadt"
+      - "Geen effect op GOO's — BESS-werking wordt apart gemeten van hernieuwbare injectie"
+    explanation: "Geen huidige regelgevende uitzondering. Het regelgevend team van Luminus bespreekt met de overheid mogelijke uitzonderingen, maar volgens de FAQ is de positie: geen GOO's meer."
+
+  - category: Groene certificaten & GOO
+    question: "De Vlaamse overheid wil groene certificaten schorsen voor hernieuwbare injectie tijdens negatieve day-aheadprijzen. Welke installaties zijn VRIJSTELLING?"
+    answer: "Bestaande installaties onder 400 kW en nieuwe installaties onder 200 kW die na 1 januari 2026 in bedrijf zijn genomen"
+    options:
+      - "Bestaande installaties onder 400 kW en nieuwe installaties onder 200 kW die na 1 januari 2026 in bedrijf zijn genomen"
+      - "Alle installaties die voor 2020 in bedrijf zijn genomen"
+      - "Alleen biomassa- en WKK-installaties — PV en wind zijn volledig inbegrepen"
+      - "Geen vrijstellingen — alle hernieuwbare technologieën worden gelijk behandeld"
+    explanation: "Besluit was volgens de FAQ nog uitgesteld. Van toepassing op PV, wind, WKK en biomassa. Gemeten per 15-minuten QH-interval afgestemd op de day-aheadprijs."
+
+  - category: MyFlex Solar
+    question: "Waarom curtailt MyFlex Solar de PV-productie niet volledig wanneer dagvooruitprijzen negatief zijn?"
+    answer: "De klant betaalt nog steeds netwerkkosten voor elektriciteit die van het net wordt afgenomen — zelfverbruik behouden voorkomt die kosten, zelfs bij negatieve prijzen"
+    options:
+      - "De klant betaalt nog steeds netwerkkosten voor elektriciteit die van het net wordt afgenomen — zelfverbruik behouden voorkomt die kosten, zelfs bij negatieve prijzen"
+      - "Belgische regelgeving verbiedt volledige curtailment voor installaties boven 250 kW"
+      - "SmartKit heeft de technische mogelijkheid niet om volledig af te sluiten"
+      - "Volledige curtailment zou een boete triggeren onder het injectiecontract"
+    explanation: "Het is meestal beter om injectie naar het net te stoppen (om niet te hoeven betalen) terwijl zelfverbruik wordt behouden, in plaats van PV volledig af te schakelen."
+
+  - category: MyFlex Solar
+    question: "Kan MyFlex Solar worden aangeboden aan een klant in Wallonië die momenteel onder constraint commercialization valt?"
+    answer: "Nee — SAP ondersteunt voor deze klanten alleen een maandelijkse injectietarief; MyFlex Solar heeft een dynamische uurlijkse formule nodig. De klant moet eerst overschakelen naar commercialisatie van injectie."
+    options:
+      - "Nee — SAP ondersteunt voor deze klanten alleen een maandelijkse injectietarief; MyFlex Solar heeft een dynamische uurlijkse formule nodig. De klant moet eerst overschakelen naar commercialisatie van injectie."
+      - "Ja — Wallonië heeft geen restrictie; alleen Brusselse klanten zijn uitgesloten"
+      - "Ja — maar alleen voor installaties onder 250 kW"
+      - "Nee — de Waalse netbeheerder (RESA/Ores) ondersteunt SmartKit-installatie niet"
+    explanation: "De overgang vereist een ILP-aanvraag (Initiate Local Production) van de leverancier aan Atrias/DGO. Mogelijk via 1 EAN met 2 SDP's, of 2 EAN's. Nog niet volledig geïmplementeerd in Salesforce."
+
+  - category: MyFlex Solar
+    question: "Kan je in BOP een MyFlex Solar-injectieprijs simuleren of een offerte aanmaken als de klant al een actief injectiecontract heeft?"
+    answer: "Ja — het standaard offerteproces geldt; het actieve contract hoeft niet eerst te worden stopgezet"
+    options:
+      - "Ja — het standaard offerteproces geldt; het actieve contract hoeft niet eerst te worden stopgezet"
+      - "Nee — BOP blokkeert nieuwe offertecreatie als er al een actieve service bestaat"
+      - "Alleen als het huidige contract binnen 90 dagen afloopt"
+      - "Ja, maar alleen voor standaardtarieven — niet voor tailor-made contracten"
+    explanation: "Je kunt een potentieel nieuw contract verkennen en voorbereiden zonder de huidige service van de klant te onderbreken."
+
+  - category: Compatibiliteit
+    question: "Kan MyFlex Solar worden gecombineerd met een Lumiblock-contract dat een nomination-optie bevat?"
+    answer: "Nee — de klant zou de waarde van onbalansoptimalisatie twee keer opstrijken: via de verbeterde injectieformule EN via het onbalansgedeelte van de factuur"
+    options:
+      - "Nee — de klant zou de waarde van onbalansoptimalisatie twee keer opstrijken: via de verbeterde injectieformule EN via het onbalansgedeelte van de factuur"
+      - "Ja — Lumiblock nomination beïnvloedt alleen offtake, niet injectieprijzen"
+      - "Ja — maar de b-termverbetering wordt met 50% verminderd"
+      - "Nee — nomination contracten zijn onverenigbaar met alle flexibiliteitsproducten"
+    explanation: "Hetzelfde geldt voor MyFlex BESS: kan niet worden gecombineerd met een Lumiblock-contract dat een nomination-optie bevat. De waarde van onbalansoptimalisatie mag niet dubbel worden geteld."
+
+  - category: Compatibiliteit
+    question: "Waarom is Lumiblock een sterker concurrentieel voordeel in combinatie met een BESS versus concurrerende 'click'-producten?"
+    answer: "Lumiblock houdt de werkelijke consumptiefacturering volledig dynamisch (WA-prijs voor 100% van het volume); concurrenten vasten het aangevinkte volume vast tegen de clickprijs en beperken optimalisatie van de BESS tot het niet-aangevinkte gedeelte"
+    options:
+      - "Lumiblock houdt de werkelijke consumptiefacturering volledig dynamisch (WA-prijs voor 100% van het volume); concurrenten vasten het aangevinkte volume vast tegen de clickprijs en beperken optimalisatie van de BESS tot het niet-aangevinkte gedeelte"
+      - "Lumiblock clickprijzen zijn altijd lager dan die van concurrenten, wat meer upside geeft"
+      - "Lumiblock laat de BESS volumes rechtstreeks aan Elia nomineren, waardoor BRP-afwikkeling wordt omzeild"
+      - "Lumiblock omvat SmartKit-hardware zonder extra kosten, in tegenstelling tot concurrerende producten"
+    explanation: "In Lumiblock zijn clicks alleen een financieel overlay; 100% van de fysieke consumptie wordt nog steeds afgewikkeld tegen de spot WA-prijs. Een BESS kan de volledige consumptievorm optimaliseren, niet alleen het ongehedgede gedeelte."
+
+  - category: SmartKit
+    question: "Welke externe EMS-systemen zijn al geïntegreerd met Powernaut (zoals in de FAQ)?"
+    answer: "Jullix (Innovoltus), Nexxtlab, Webdyn, WithTheGrid en Octave (binnenkort)"
+    options:
+      - "Jullix (Innovoltus), Nexxtlab, Webdyn, WithTheGrid en Octave (binnenkort)"
+      - "Siemens SiNVR, ABB Ability, Schneider EcoStruxure, Honeywell EBI"
+      - "Alleen SmartKit is geïntegreerd — derde-partij integratie is nog niet live"
+      - "Nexxtlab, Niko Home Control en Voltaware"
+    explanation: "Vanaf september 2025 kunnen derde-partij EMS-systemen worden geïntegreerd. Eerste integratie van een nieuw EMS-type kost ongeveer €5.000 (betaald door klant of EMS-provider)."
+
+  - category: SmartKit
+    question: "Wat is de eenmalige kost voor integratie van een volledig nieuw (nog niet in Powernaut voorkomend) derde-partij EMS-type?"
+    answer: "Ongeveer €5.000, te betalen door de klant of hun EMS-provider"
+    options:
+      - "Ongeveer €5.000, te betalen door de klant of hun EMS-provider"
+      - "Geen kost — Luminus draagt alle integratiekosten"
+      - "€15.000 voor het eerste jaar, daarna €2.000/jaar onderhoud"
+      - "Kosten worden volledig gedekt door ATS via het B2B-budget"
+    explanation: "Eindkost wordt per geval beoordeeld. Zodra het is geïntegreerd, hoeven latere klanten met hetzelfde EMS-type niet opnieuw te betalen."
+
+  - category: SmartKit
+    question: "Onder welke situatie kan Luminus een SmartKit-korting aan een klant bieden?"
+    answer: "Alleen bestaande PV-installatie — vereist STM-goedkeuring en budgetcontrole bij Wim; standaard korting is €4.000"
+    options:
+      - "Alleen bestaande PV-installatie — vereist STM-goedkeuring en budgetcontrole bij Wim; standaard korting is €4.000"
+      - "Altijd — Luminus heeft een vaste €4.000 SmartKit-korting voor alle klanten"
+      - "Alleen nieuwe BESS-installaties — SmartKit zit ingebakken in de Insaver-offerte tegen verlaagd tarief"
+      - "Alleen voor klanten met jaarlijks offtake boven 5 GWh"
+    explanation: "Geen korting voor nieuwe BESS (Insaver regelt dat) of bestaande BESS-scenario's — ATS factureert de klant rechtstreeks. Alleen PV-klanten kunnen de commerciële geste krijgen na STM-goedkeuring."
+
+  - category: SmartKit
+    question: "Een klant wisselt van energieleverancier. Ze hebben een klant-eigen SmartKit. Wat gebeurt er?"
+    answer: "SmartKit blijft bij de klant; ze nemen contact op met ATS (smartkit.sales@atsgroep.be) om de sturing via de nieuwe partij in te schakelen"
+    options:
+      - "SmartKit blijft bij de klant; ze nemen contact op met ATS (smartkit.sales@atsgroep.be) om de sturing via de nieuwe partij in te schakelen"
+      - "Luminus verwijdert de SmartKit — het is altijd eigendom van Luminus"
+      - "De SmartKit wordt automatisch overgedragen naar het platform van de nieuwe leverancier"
+      - "De klant moet een nieuwe SmartKit kopen bij de goedgekeurde leverancier van de nieuwe partij"
+    explanation: "Als Luminus voor een vroeg contract een SmartKit betaalde (eigendom van Luminus), staat het recht van deinstallatie in het contract. Klant-eigen SmartKits blijven bij de klant."
+
+  - category: SmartKit
+    question: "Een klantsite heeft al een telecontrol-systeem (RTU). Hoe beïnvloedt dit de installatie van SmartKit?"
+    answer: "Het maakt installatie veel gemakkelijker — een RTU meet al netvermogen en is gekoppeld aan PV-systemen; alleen software-aanpassing door de telecontrol-provider is nodig"
+    options:
+      - "Het maakt installatie veel gemakkelijker — een RTU meet al netvermogen en is gekoppeld aan PV-systemen; alleen software-aanpassing door de telecontrol-provider is nodig"
+      - "Het veroorzaakt een conflict — SmartKit kan niet naast een bestaande RTU worden geïnstalleerd"
+      - "Geen effect — SmartKit-installatie verloopt hetzelfde met of zonder RTU"
+      - "RTU moet worden verwijderd voordat SmartKit-installatie kan doorgaan"
+    explanation: "RTU's komen vaker voor in Wallonië (lagere vermogensdrempel voor verplichting). Sommige hebben beperkte functionaliteit (simpel aan/uit), waardoor extra controle nodig is."
+
+  - category: FSP & Energieoverdracht
+    question: "Welke FSP's heeft Luminus ToE-contracten mee, en voor welke Elia-markten?"
+    answer: "Centrica: aFRR + mFRR. Flexcity: aFRR alleen. Next Kraftwerke: aFRR + mFRR. Bnewable: balancing + mFRR."
+    options:
+      - "Centrica: aFRR + mFRR. Flexcity: aFRR alleen. Next Kraftwerke: aFRR + mFRR. Bnewable: balancing + mFRR."
+      - "Centrica: alle markten. Flexcity: alle markten. Bnewable: aFRR alleen. Next Kraftwerke: balancing alleen."
+      - "Alleen Centrica en Flexcity hebben actieve ToE-contracten. Bnewable is nog in voorbereiding."
+      - "Centrica: mFRR alleen. Flexcity: aFRR + mFRR. Next Kraftwerke: balancing + aFRR."
+    explanation: "Neem contact op met Louis Le Grelle (Portfolio Structuring, Optimization) voor ToE-zaken. Opzetten van een nieuw FSP-contract kan maanden tot meer dan een jaar duren."
+
+  - category: FSP & Energieoverdracht
+    question: "Waarom heeft Luminus financiële compensatie nodig van een FSP wanneer ToE de BRP-onbalans corrigeert?"
+    answer: "Luminus kocht energie op de markt voor het verwachte verbruik van de klant, maar de activatie van de FSP verminderde het werkelijke verbruik — daardoor levert Luminus minder energie en verdient het minder omzet voor die QH"
+    options:
+      - "Luminus kocht energie op de markt voor het verwachte verbruik van de klant, maar de activatie van de FSP verminderde het werkelijke verbruik — daardoor levert Luminus minder energie en verdient het minder omzet voor die QH"
+      - "BRP-correctie is onvoldoende — Elia rekent Luminus nog steeds een restonbalansvergoeding aan"
+      - "Luminus moet Elia een adminfee betalen wanneer volumes tussen BRP-perimeters worden overgedragen"
+      - "Luminus verlaat de capaciteitveiling elke keer dat een FSP activeert"
+    explanation: "ToE heeft twee effecten: (1) BRP-neutralisatie — Elia corrigeert beide BRP-perimeters; (2) Financiële compensatie — FSP betaalt Luminus voor de 'gebruikte' energie tegen een afgesproken prijs."
+
+  - category: FSP & Energieoverdracht
+    question: "Een klant heeft een Belpex nomination-contract met imbalance pass-through en wil assets laten aansturen via Flexcity. Wat is het juiste proces?"
+    answer: "Geen ToE nodig — klant informeert hun KAM, KAM informeert Louis Le Grelle, en Luminus meldt Elia dat dit contract bestaat"
+    options:
+      - "Geen ToE nodig — klant informeert hun KAM, KAM informeert Louis Le Grelle, en Luminus meldt Elia dat dit contract bestaat"
+      - "Flexcity moet ongeacht contracttype een nieuw ToE-contract met Luminus ondertekenen"
+      - "De klant moet overschakelen naar een non-nomination-contract voordat FSP-sturing is toegestaan"
+      - "Geen actie nodig — nomination-contracten regelen FSP-sturing automatisch via Elia's systemen"
+    explanation: "Bij imbalance pass-through draagt de klant hun eigen onbalans al. Het bestaande Luminus–Flexcity ToE-contract is in dit geval niet van toepassing. Elia moet geïnformeerd worden."
+
+  - category: FSP & Energieoverdracht
+    question: "Wanneer een FSP een BESS of PV van een klant aanstuurt, moet het energicontract van de klant met Luminus veranderen?"
+    answer: "Nee — het contract blijft hetzelfde; FSP-activiteiten veranderen alleen de fysiek gemeten volumes, die Luminus normaal factureert"
+    options:
+      - "Nee — het contract blijft hetzelfde; FSP-activiteiten veranderen alleen de fysiek gemeten volumes, die Luminus normaal factureert"
+      - "Ja — volumes en prijsformules moeten worden aangepast aan de FSP-activeringsschema's"
+      - "Ja — een nieuw addendum met de BRP-perimeter van de FSP moet worden ondertekend"
+      - "Geen wijziging nodig — FSP-volumes worden volledig uitgesloten van de Luminus factuur"
+    explanation: "Belangrijk: FSP-activiteiten kunnen financiële gevolgen hebben voor de klant (bijv. onverwachte Baseload Block over/onderlevering). Klant en FSP moeten afstemmen om factuurnadelen te voorkomen."
+
+  - category: Asset Merit Order
+    question: "Wat is de standaard asset merit order voor een site met BESS, PV en wind lokaal offtake?"
+    answer: "BESS → PV → Wind (BESS heeft hoogste prioriteit, wind heeft laagste)"
+    options:
+      - "BESS → PV → Wind (BESS heeft hoogste prioriteit, wind heeft laagste)"
+      - "PV → BESS → Wind"
+      - "Wind → PV → BESS"
+      - "Alle assets worden gelijk behandeld — geen standaard prioriteit"
+    explanation: "Voorrang geven aan BESS en PV vóór wind vermindert lokale wind-offtake. Bij huidige marktprijzen is injectie van wind naar de markt meestal winstgevender dan verbruik onder legacy local offtake contractvoorwaarden."
+
+  - category: Asset Merit Order
+    question: "Welke 3 voorwaarden, indien één of meer van toepassing is, vereisen een sanity check door het Optimization-team voordat de asset merit order wordt toegepast?"
+    answer: "PV-capaciteit > 20% van wind kW; OF BESS-capaciteit > 10% van wind kW; OF wind kW > 60% van jaarlijks net offtake MWh"
+    options:
+      - "PV-capaciteit > 20% van wind kW; OF BESS-capaciteit > 10% van wind kW; OF wind kW > 60% van jaarlijks net offtake MWh"
+      - "Totale behind-the-meter capaciteit > 1 MW; OF wind leeftijd > 10 jaar; OF PV > 500 kWp"
+      - "BESS-capaciteit > 20% van wind kW; OF PV > 10% van wind kW; OF offtake > 60% van wind MWh"
+      - "Elke keer dat windopwekking meer dan 50% van het siteverbruik gemiddeld dekt"
+    explanation: "Neem contact op met Andres Huysegoms (Portfolio Structuring, Optimization) voor de sanity check. Dit geldt alleen voor het bestaande lokale windportfolio, niet voor nieuwe windprojecten."

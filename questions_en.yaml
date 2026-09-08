@@ -1,0 +1,261 @@
+questions:
+
+  - category: BESS
+    question: "What is the requirement for MyFlex BESS ex ante (fixed guaranteed revenue) valorisation?"
+    answer: "A SmartKit — other EMS systems are not accepted for ex ante"
+    options:
+      - "A SmartKit — other EMS systems are not accepted for ex ante"
+      - "Any EMS integrated with Powernaut"
+      - "Green4You financing agreement must be in place"
+      - "Minimum 500 kWh installed battery capacity"
+    explanation: "Ex ante requires Luminus to fully control and verify all BESS operations via Powernaut. Only SmartKit currently provides that level of verifiability."
+
+  - category: BESS
+    question: "What is Article 7b in the MyFlex BESS ex ante addendum?"
+    answer: "Luminus can revise the fixed compensation if customer consumption deviates more than 20% from the simulation baseline"
+    options:
+      - "Luminus can revise the fixed compensation if customer consumption deviates more than 20% from the simulation baseline"
+      - "Customer can exit the contract penalty-free after 2 years"
+      - "Luminus guarantees a minimum peak shaving reduction of 20%"
+      - "Revenue is automatically adjusted for PICASSO market compression each year"
+    explanation: "Annual check in January. Batteries' own charge/discharge volumes are excluded from the deviation calculation. Market prices stay fixed at original simulation values — no advantage or disadvantage from market evolution."
+
+  - category: BESS
+    question: "How long is the Green4You operational lease for BESS financing?"
+    answer: "7 years, after which the customer owns the BESS"
+    options:
+      - "7 years, after which the customer owns the BESS"
+      - "5 years with an optional 2-year extension"
+      - "10 years with a buyout option"
+      - "3 years minimum, variable extension"
+    explanation: "Green4You BESS financing is available for projects ≥ €500,000. Fixed yearly fee for 7 years, then ownership transfers to customer."
+
+  - category: BESS
+    question: "Does Luminus charge for the energy stored in or released from a customer's battery?"
+    answer: "No — charging and discharging are neutralised on the electricity bill"
+    options:
+      - "No — charging and discharging are neutralised on the electricity bill"
+      - "Yes — charging energy is billed at the Belpex WA price"
+      - "Only discharging to the grid is billed as injection"
+      - "Yes, but only for grid-charged energy, not PV-charged energy"
+    explanation: "Network costs may still increase (charged by grid operator), but energy stored/released by the battery does not appear on the Luminus energy invoice."
+
+  - category: BESS
+    question: "A customer has clicked 100% of their expected consumption in Lumiblock. Does a BESS still add financial value?"
+    answer: "Yes — actual consumption is always billed at Belpex WA price regardless of click position; BESS shifts consumption to low-price hours and lowers that WA"
+    options:
+      - "Yes — actual consumption is always billed at Belpex WA price regardless of click position; BESS shifts consumption to low-price hours and lowers that WA"
+      - "No — the full volume is settled at the fixed click price, so price shape optimization has no effect"
+      - "Only partially — the BESS can influence the click settlement on the portion not yet clicked"
+      - "Only if the customer also has a PV installation to reduce self-consumption"
+    explanation: "Click = hedge the price level (financial position, independent of consumption shape). BESS = optimize the price shape. The click settlement formula (Clicked MWh × (Click Price – Belpex AA)) is unaffected by battery usage."
+
+  - category: BESS
+    question: "What peak shaving guarantee does Luminus provide with a BESS?"
+    answer: "The battery will not make the peak worse — it won't charge at the moment a peak is being reached. No revenue guarantee is given."
+    options:
+      - "The battery will not make the peak worse — it won't charge at the moment a peak is being reached. No revenue guarantee is given."
+      - "A minimum 15% peak reduction is contractually guaranteed"
+      - "Full peak shaving to the contracted connection capacity is guaranteed"
+      - "Revenue from capacity tariff savings is guaranteed for the first 3 years"
+    explanation: "Luminus uses historical consumption data to predict peaks and prepares the battery accordingly, but market dynamics mean actual savings cannot be guaranteed."
+
+  - category: BESS
+    question: "A MyFlex BESS ex ante contract covers 2026–2027. The battery is installed in April 2026. How long does the customer receive the agreed compensation?"
+    answer: "20 months — from installation (April 2026) to end of 2027 (31/12/2027)"
+    options:
+      - "20 months — from installation (April 2026) to end of 2027 (31/12/2027)"
+      - "24 months — full 2026 and 2027 regardless of install date"
+      - "Only from 1 January 2027 — the first full calendar year"
+      - "From April 2026, automatically extended to compensate for the delay"
+    explanation: "Contracts always end on 31/12/20XX. If installed mid-year, the customer receives a pro-rated period until the contract end date."
+
+  - category: BESS
+    question: "What is the Finder's Fee for BESS installers who refer a non-Luminus customer to Luminus?"
+    answer: "€250 for <1 GWh annual volume; €400 for 1–5 GWh; €500 for >5 GWh"
+    options:
+      - "€250 for <1 GWh annual volume; €400 for 1–5 GWh; €500 for >5 GWh"
+      - "Flat €500 per referred customer regardless of size"
+      - "1% of annual commodity revenue for the first year"
+      - "€100 per contracted year (e.g. €200 for a 2-year contract)"
+    explanation: "Finder's Fee is linked to the customer's annual commodity volume (offtake + injection), as commodity margin is the primary value driver for Luminus."
+
+  - category: Green Certs & GOO
+    question: "What happens to GOOs (Guarantees of Origin) when a BESS is installed on a site that already has PV or wind?"
+    answer: "The site loses all GOOs — the BESS may charge from the grid and re-inject, making it impossible to certify what fraction of injected electricity is green"
+    options:
+      - "The site loses all GOOs — the BESS may charge from the grid and re-inject, making it impossible to certify what fraction of injected electricity is green"
+      - "GOOs are maintained but capped at the PV/wind nameplate capacity"
+      - "GOOs are suspended only during the hours when the BESS charges from the grid"
+      - "No impact on GOOs — BESS operation is metered separately from renewable injection"
+    explanation: "No current regulatory exception. Luminus regulatory team is in discussions with government to explore exemptions, but as of the FAQ the position is: no GOOs."
+
+  - category: Green Certs & GOO
+    question: "The Flemish government plans to suspend green certificates for renewable injection during negative day-ahead prices. Which installations are EXEMPT?"
+    answer: "Existing installations below 400 kW and new installations below 200 kW commissioned after 1 January 2026"
+    options:
+      - "Existing installations below 400 kW and new installations below 200 kW commissioned after 1 January 2026"
+      - "All installations commissioned before 2020"
+      - "Only biomass and CHP installations — PV and wind are fully included"
+      - "No exemptions — all renewable technologies are affected equally"
+    explanation: "Decision was still postponed as of the FAQ. Applies to PV, wind, CHP, and biomass. Measured per 15-minute QH interval aligned with day-ahead pricing."
+
+  - category: MyFlex Solar
+    question: "Why doesn't MyFlex Solar fully curtail PV production when day-ahead prices are negative?"
+    answer: "The customer still pays grid costs for electricity taken from the grid — maintaining self-consumption avoids those grid costs even during negative prices"
+    options:
+      - "The customer still pays grid costs for electricity taken from the grid — maintaining self-consumption avoids those grid costs even during negative prices"
+      - "Belgian regulation prohibits full curtailment for installations above 250 kW"
+      - "SmartKit does not have the technical capability to fully shut off production"
+      - "Full curtailment would trigger a penalty under the injection contract"
+    explanation: "It's usually better to stop injection into the grid (to avoid paying for it) while continuing self-consumption, rather than curtailing PV entirely."
+
+  - category: MyFlex Solar
+    question: "Can MyFlex Solar be offered to a Wallonia customer currently under constraint commercialization?"
+    answer: "No — SAP only supports a monthly injection tariff for these customers; MyFlex Solar needs a dynamic hourly formula. Customer must switch to commercialization of injection first."
+    options:
+      - "No — SAP only supports a monthly injection tariff for these customers; MyFlex Solar needs a dynamic hourly formula. Customer must switch to commercialization of injection first."
+      - "Yes — Wallonia has no restriction; only Brussels customers are excluded"
+      - "Yes — but only for installations under 250 kW"
+      - "No — Wallonia DSO (RESA/Ores) does not support SmartKit installation"
+    explanation: "The switch requires an ILP (Initiate Local Production) request from the supplier to Atrias/DGO. Possible via 1 EAN with 2 SDPs, or 2 EANs. Not yet fully implemented in Salesforce."
+
+  - category: MyFlex Solar
+    question: "Can you simulate or create a MyFlex Solar injection price offer in BOP if the customer already has an active injection contract?"
+    answer: "Yes — standard offering process applies; the active contract does not need to be stopped first"
+    options:
+      - "Yes — standard offering process applies; the active contract does not need to be stopped first"
+      - "No — BOP blocks new offer creation when an active service exists"
+      - "Only if the current contract expires within 90 days"
+      - "Yes, but only for standard tariffs — not tailor-made contracts"
+    explanation: "You can explore and prepare a potential new contract without interrupting the customer's current service."
+
+  - category: Compatibility
+    question: "Can MyFlex Solar be combined with a Lumiblock contract that includes a nomination option?"
+    answer: "No — customer would capture imbalance optimization value twice: via the improved injection formula AND via the imbalance component of their invoice"
+    options:
+      - "No — customer would capture imbalance optimization value twice: via the improved injection formula AND via the imbalance component of their invoice"
+      - "Yes — Lumiblock nomination only affects offtake, not injection pricing"
+      - "Yes — but the b-term improvement is reduced by 50% to compensate"
+      - "No — nomination contracts are incompatible with all flexibility products"
+    explanation: "Same rule applies to MyFlex BESS: cannot combine with any Lumiblock contract that includes a nomination option. The value of imbalance optimization must not be counted twice."
+
+  - category: Compatibility
+    question: "Why is Lumiblock a stronger competitive advantage when combined with a BESS vs. competing 'click' products?"
+    answer: "Lumiblock keeps actual consumption settlement fully dynamic (WA price for 100% of volume); competitors fix clicked volume at clicked price, limiting BESS optimization to the un-clicked portion only"
+    options:
+      - "Lumiblock keeps actual consumption settlement fully dynamic (WA price for 100% of volume); competitors fix clicked volume at clicked price, limiting BESS optimization to the un-clicked portion only"
+      - "Lumiblock click prices are always lower than competitors, giving more upside"
+      - "Lumiblock allows the BESS to nominate volumes directly to Elia, bypassing BRP settlement"
+      - "Lumiblock includes SmartKit hardware at no extra cost, unlike competing products"
+    explanation: "In Lumiblock, clicks are a purely financial overlay; 100% of physical consumption is still settled at the spot WA price. A BESS can optimize the full consumption shape, not just the unhedged portion."
+
+  - category: SmartKit
+    question: "Which third-party EMS systems are already integrated with Powernaut (as of the FAQ)?"
+    answer: "Jullix (Innovoltus), Nexxtlab, Webdyn, WithTheGrid, and Octave (soon)"
+    options:
+      - "Jullix (Innovoltus), Nexxtlab, Webdyn, WithTheGrid, and Octave (soon)"
+      - "Siemens SiNVR, ABB Ability, Schneider EcoStruxure, Honeywell EBI"
+      - "Only SmartKit is integrated — third-party integration not yet live"
+      - "Nexxtlab, Niko Home Control, and Voltaware"
+    explanation: "From September 2025, third-party EMS systems can be integrated. New EMS type first integration costs ~€5,000 (paid by customer or EMS provider)."
+
+  - category: SmartKit
+    question: "What is the one-time cost for integrating a brand-new (not yet Powernaut-listed) third-party EMS type?"
+    answer: "Approximately €5,000, payable by the customer or their EMS provider"
+    options:
+      - "Approximately €5,000, payable by the customer or their EMS provider"
+      - "No cost — Luminus absorbs all integration costs"
+      - "€15,000 for the first year, then €2,000/year maintenance"
+      - "Costs are fully covered by ATS via the B2B budget allocation"
+    explanation: "Final cost is assessed case by case. Once integrated, subsequent customers using the same EMS type don't pay again."
+
+  - category: SmartKit
+    question: "Under which scenario can Luminus offer a SmartKit discount to a customer?"
+    answer: "Existing PV installation only — requires STM approval and budget check with Wim; standard discount is €4,000"
+    options:
+      - "Existing PV installation only — requires STM approval and budget check with Wim; standard discount is €4,000"
+      - "Always — Luminus has a standing €4,000 SmartKit discount available to all customers"
+      - "New BESS installations only — the SmartKit is bundled in the Insaver offer at a reduced rate"
+      - "Only for customers with annual offtake above 5 GWh"
+    explanation: "No discount for new BESS (Insaver handles it) or existing BESS scenarios — ATS invoices the customer directly. Only PV customers may get the commercial gesture after STM approval."
+
+  - category: SmartKit
+    question: "A customer switches energy supplier. They have a customer-owned SmartKit. What happens?"
+    answer: "SmartKit stays with the customer; they contact ATS (smartkit.sales@atsgroep.be) to enable steering via the new party"
+    options:
+      - "SmartKit stays with the customer; they contact ATS (smartkit.sales@atsgroep.be) to enable steering via the new party"
+      - "Luminus deinstalls the SmartKit — it is always Luminus property"
+      - "The SmartKit is automatically transferred to the new supplier's platform"
+      - "Customer must purchase a new SmartKit from the new supplier's approved vendor"
+    explanation: "If Luminus paid for an early-contract SmartKit (Luminus-owned), the deinstallation right is in the contract. Customer-owned SmartKits stay with the customer regardless."
+
+  - category: SmartKit
+    question: "A customer site already has a telecontrol system (RTU). How does this affect SmartKit installation?"
+    answer: "It makes installation much easier — RTU already measures grid power and connects to PV systems; only software adaptation from the telecontrol provider is needed"
+    options:
+      - "It makes installation much easier — RTU already measures grid power and connects to PV systems; only software adaptation from the telecontrol provider is needed"
+      - "It creates a conflict — SmartKit cannot be installed alongside an existing RTU"
+      - "No impact — SmartKit installation process is identical with or without an RTU"
+      - "RTU must be removed before SmartKit installation can proceed"
+    explanation: "RTUs are more common in Wallonia (lower power threshold requiring them). Some may have limited functionality (simple ON/OFF) requiring additional verification."
+
+  - category: FSP & Transfer of Energy
+    question: "Which FSPs does Luminus have ToE contracts with, and for which Elia markets?"
+    answer: "Centrica: aFRR + mFRR. Flexcity: aFRR only. Next Kraftwerke: aFRR + mFRR. Bnewable: balancing + mFRR."
+    options:
+      - "Centrica: aFRR + mFRR. Flexcity: aFRR only. Next Kraftwerke: aFRR + mFRR. Bnewable: balancing + mFRR."
+      - "Centrica: all markets. Flexcity: all markets. Bnewable: aFRR only. Next Kraftwerke: balancing only."
+      - "Only Centrica and Flexcity have active ToE contracts. Bnewable is pending."
+      - "Centrica: mFRR only. Flexcity: aFRR + mFRR. Next Kraftwerke: balancing + aFRR."
+    explanation: "Contact Louis Le Grelle (Portfolio Structuring, Optimization) for ToE matters. New FSP setup can take months to over a year."
+
+  - category: FSP & Transfer of Energy
+    question: "Why does Luminus need financial compensation from an FSP when ToE corrects the BRP imbalance?"
+    answer: "Luminus bought energy on the market for the customer's expected consumption, but the FSP's activation reduced actual consumption — so Luminus delivers less energy and earns less revenue for that QH"
+    options:
+      - "Luminus bought energy on the market for the customer's expected consumption, but the FSP's activation reduced actual consumption — so Luminus delivers less energy and earns less revenue for that QH"
+      - "BRP correction is insufficient — Elia still charges Luminus a residual imbalance fee"
+      - "Luminus must pay Elia an admin fee when volumes are transferred between BRP perimeters"
+      - "Luminus loses its capacity auction position each time an FSP activates"
+    explanation: "ToE has two effects: (1) BRP neutralisation — Elia corrects both BRP perimeters; (2) Financial compensation — FSP pays Luminus for the energy 'used' at an agreed price."
+
+  - category: FSP & Transfer of Energy
+    question: "A customer has a Belpex nomination contract with imbalance pass-through and wants to steer assets via Flexcity. What is the correct process?"
+    answer: "No ToE needed — customer informs their KAM, KAM informs Louis Le Grelle, and Luminus notifies Elia that such a contract exists"
+    options:
+      - "No ToE needed — customer informs their KAM, KAM informs Louis Le Grelle, and Luminus notifies Elia that such a contract exists"
+      - "Flexcity must sign a new ToE contract with Luminus regardless of contract type"
+      - "Customer must switch to a non-nomination contract before FSP steering is permitted"
+      - "No action needed — nomination contracts handle FSP steering automatically via Elia's systems"
+    explanation: "With imbalance pass-through, the customer already bears their own imbalance. The existing Luminus–Flexcity ToE contract does not apply in this case. Elia must be informed."
+
+  - category: FSP & Transfer of Energy
+    question: "When an FSP operates a customer's BESS or PV, does the customer's energy contract with Luminus need to change?"
+    answer: "No — the contract stays the same; FSP operations change the physically measured volumes, which Luminus invoices as usual"
+    options:
+      - "No — the contract stays the same; FSP operations change the physically measured volumes, which Luminus invoices as usual"
+      - "Yes — volumes and pricing formulas must be updated to reflect FSP activation schedules"
+      - "Yes — a new addendum specifying the FSP's BRP perimeter must be signed"
+      - "No change needed — FSP volumes are excluded from the Luminus invoice entirely"
+    explanation: "Important: FSP operations CAN have financial consequences for the customer (e.g. unexpected Baseload Block over/under-delivery). Customer and FSP must coordinate to avoid invoice surprises."
+
+  - category: Asset Merit Order
+    question: "What is the default asset merit order for a customer site with BESS, PV, and wind local offtake?"
+    answer: "BESS → PV → Wind (BESS has highest priority, wind has lowest)"
+    options:
+      - "BESS → PV → Wind (BESS has highest priority, wind has lowest)"
+      - "PV → BESS → Wind"
+      - "Wind → PV → BESS"
+      - "All assets are treated equally — no default priority exists"
+    explanation: "Prioritising BESS and PV before wind reduces local wind offtake. At current market prices, injecting wind to the market is typically more profitable than consuming it under legacy local offtake contract terms."
+
+  - category: Asset Merit Order
+    question: "Which 3 conditions, if any is true, require a sanity check by the Optimization team before applying the asset merit order?"
+    answer: "PV capacity > 20% of wind kW; OR BESS capacity > 10% of wind kW; OR wind kW > 60% of yearly net offtake MWh"
+    options:
+      - "PV capacity > 20% of wind kW; OR BESS capacity > 10% of wind kW; OR wind kW > 60% of yearly net offtake MWh"
+      - "Total behind-the-meter capacity > 1 MW; OR wind age > 10 years; OR PV > 500 kWp"
+      - "BESS capacity > 20% of wind kW; OR PV > 10% of wind kW; OR offtake > 60% of wind MWh"
+      - "Any time wind generation covers more than 50% of site consumption on average"
+    explanation: "Contact Andres Huysegoms (Portfolio Structuring, Optimization) for the sanity check. This only applies to the existing local offtake wind portfolio, not new wind projects."

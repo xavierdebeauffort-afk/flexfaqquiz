@@ -3,7 +3,6 @@ Flex Knowledge Quiz — Luminus sales team learning tool.
 Run: python -m streamlit run tools/flex_quiz/app.py
 """
 
-import json
 import math
 import random
 import time
@@ -16,10 +15,12 @@ from streamlit_autorefresh import st_autorefresh
 
 # ── Config ────────────────────────────────────────────────────────────────────
 QUIZ_DIR = Path(__file__).parent
-QUESTIONS_FILE = QUIZ_DIR / "questions.yaml"
-SCORES_FILE = QUIZ_DIR / "scores.json"
-TOP_N = 10
-
+DEFAULT_QUESTIONS_FILE = QUIZ_DIR / "questions.yaml"
+LANGUAGE_FILES = {
+    "English": QUIZ_DIR / "questions_en.yaml",
+    "Nederlands": QUIZ_DIR / "questions_nl.yaml",
+    "Français": QUIZ_DIR / "questions_fr.yaml",
+}
 DURATION_OPTIONS = {
     "1 min": 60,
     "2 min": 120,
@@ -32,43 +33,22 @@ DEFAULT_DURATION_LABEL = "3 min"
 st.set_page_config(
     page_title="Flex Knowledge Quiz",
     page_icon="⚡",
-    layout="centered",
+    layout="wide",
 )
 
-# ── Data loading ──────────────────────────────────────────────────────────────
-def load_questions():
-    with open(QUESTIONS_FILE, encoding="utf-8") as f:
+
+def load_questions(language: str = "English"):
+    question_file = LANGUAGE_FILES.get(language, DEFAULT_QUESTIONS_FILE)
+    if not question_file.exists():
+        question_file = DEFAULT_QUESTIONS_FILE
+    with open(question_file, encoding="utf-8") as f:
         return yaml.safe_load(f)["questions"]
-
-
-def load_scores() -> list:
-    if SCORES_FILE.exists():
-        return json.loads(SCORES_FILE.read_text(encoding="utf-8"))
-    return []
-
-
-def save_score(name: str, score: int, total: int, pct: float, elapsed: float) -> list:
-    scores = load_scores()
-    scores.append(
-        {
-            "name": name,
-            "score": score,
-            "total": total,
-            "pct": round(pct, 1),
-            "elapsed": round(elapsed, 1),
-            "date": time.strftime("%Y-%m-%d %H:%M"),
-        }
-    )
-    scores.sort(key=lambda x: (-x["score"], x["elapsed"]))
-    SCORES_FILE.write_text(json.dumps(scores[:50], indent=2), encoding="utf-8")
-    return scores
 
 
 # ── Session state ─────────────────────────────────────────────────────────────
 def init_state():
     defaults = {
         "screen": "welcome",
-        "player_name": "",
         "questions": [],
         "q_idx": 0,
         "score": 0,
@@ -85,6 +65,7 @@ def init_state():
         "score_saved": False,
         "game_end_time": None,
         "finish_reason": "time",
+        "language": "English",
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -92,16 +73,16 @@ def init_state():
 
 
 init_state()
-all_questions = load_questions()
+all_questions = load_questions(st.session_state.get("language", "English"))
 categories = ["All"] + sorted({q["category"] for q in all_questions})
 
 
 # ── Game logic ────────────────────────────────────────────────────────────────
-def start_game(name: str, category: str, duration_label: str):
+def start_game(language: str, category: str, duration_label: str):
     qs = (
-        all_questions
+        load_questions(language)
         if category == "All"
-        else [q for q in all_questions if q["category"] == category]
+        else [q for q in load_questions(language) if q["category"] == category]
     )
     qs = list(qs)
     seed = int(time.time())
@@ -111,7 +92,7 @@ def start_game(name: str, category: str, duration_label: str):
     st.session_state.update(
         {
             "screen": "playing",
-            "player_name": name,
+            "language": language,
             "questions": qs,
             "q_idx": 0,
             "score": 0,
@@ -190,166 +171,173 @@ def inject_css():
     st.markdown(
         """
         <style>
-        /* ── Base ───────────────────────────────────────────────── */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap');
+
         :root {
-            --bg:      #0b1219;
-            --surface: #111c26;
-            --border:  #1e3040;
-            --text:    #dde6ee;
-            --muted:   #5a7a90;
-            --accent:  #00B612;
-            --danger:  #e74c3c;
-            --warn:    #e67e22;
+            --bg: #f5f8fb;
+            --surface: #ffffff;
+            --surface-soft: #eef4f9;
+            --border: #dfe7ef;
+            --text: #26355e;
+            --muted: #67758f;
+            --accent: #00B612;
+            --accent-soft: rgba(0, 182, 18, 0.10);
+            --danger: #e74c3c;
+            --warn: #e67e22;
+            --shadow: rgba(38, 53, 94, 0.08);
         }
+
         .stApp, [data-testid="stAppViewContainer"] {
-            background-color: var(--bg) !important;
+            background: linear-gradient(180deg, #f8fbff 0%, #f2f7fb 100%) !important;
+            color: var(--text) !important;
         }
         [data-testid="stHeader"] { display: none !important; }
         #MainMenu, footer { visibility: hidden !important; }
         .stApp > header { display: none !important; }
 
-        /* ── Typography ─────────────────────────────────────────── */
-        .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+        html, body, p, label, .stSelectbox, .stRadio, .stTextInput, .stSlider {
+            font-family: 'Mulish', 'Segoe UI', sans-serif !important;
+        }
+        h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+            font-family: 'Nunito', ui-rounded, sans-serif !important;
             color: var(--text) !important;
-            font-weight: 800 !important;
+            letter-spacing: -0.02em !important;
         }
         .stMarkdown p, .stMarkdown li { color: var(--text) !important; }
         .stCaption p { color: var(--muted) !important; font-size: 0.82rem !important; }
 
-        /* ── Metrics ────────────────────────────────────────────── */
         [data-testid="stMetricLabel"] {
             color: var(--muted) !important;
             font-size: 0.72rem !important;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.06em;
+            font-weight: 700 !important;
         }
         [data-testid="stMetricValue"] {
             color: var(--text) !important;
-            font-size: 1.9rem !important;
+            font-size: 1.8rem !important;
             font-weight: 800 !important;
         }
 
-        /* ── Divider ────────────────────────────────────────────── */
         hr { border-color: var(--border) !important; margin: 20px 0 !important; }
 
-        /* ── Primary button (Start / Next) ──────────────────────── */
         .stButton > button[kind="primary"] {
             background-color: var(--accent) !important;
             border: none !important;
-            color: #000 !important;
+            color: #ffffff !important;
             font-weight: 800 !important;
             font-size: 1rem !important;
-            letter-spacing: 0.4px !important;
-            border-radius: 6px !important;
-            padding: 14px 28px !important;
-            transition: background 0.15s, box-shadow 0.15s, transform 0.1s !important;
+            letter-spacing: 0.02em !important;
+            border-radius: 10px !important;
+            padding: 12px 22px !important;
+            box-shadow: 0 8px 18px rgba(0, 182, 18, 0.18) !important;
+            transition: transform 0.12s ease, box-shadow 0.12s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            background-color: #00d615 !important;
-            box-shadow: 0 0 20px rgba(0,182,18,0.40) !important;
+            background-color: #12c221 !important;
+            box-shadow: 0 10px 22px rgba(0, 182, 18, 0.24) !important;
             transform: translateY(-1px) !important;
         }
-        .stButton > button[kind="primary"]:active {
-            transform: translateY(0) !important;
-        }
 
-        /* ── Answer option buttons ──────────────────────────────── */
         .stButton > button:not([kind="primary"]) {
             background-color: var(--surface) !important;
             border: 1px solid var(--border) !important;
             color: var(--text) !important;
             font-size: 0.97rem !important;
             text-align: left !important;
-            border-radius: 6px !important;
-            padding: 14px 20px !important;
+            border-radius: 10px !important;
+            padding: 14px 18px !important;
             width: 100% !important;
-            transition: border-color 0.12s, background 0.12s, box-shadow 0.12s !important;
+            box-shadow: 0 2px 8px rgba(38,53,94,0.04) !important;
+            transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
         }
         .stButton > button:not([kind="primary"]):hover {
             border-color: var(--accent) !important;
-            background-color: rgba(0,182,18,0.07) !important;
-            box-shadow: 0 0 0 1px rgba(0,182,18,0.25) !important;
-            color: #fff !important;
+            background-color: var(--accent-soft) !important;
+            box-shadow: 0 6px 16px rgba(0, 182, 18, 0.10) !important;
         }
 
-        /* ── Progress bar ───────────────────────────────────────── */
         .stProgress > div > div > div > div {
-            background: linear-gradient(90deg, #009e10, var(--accent)) !important;
-            border-radius: 4px !important;
+            background: linear-gradient(90deg, #0ba311, var(--accent)) !important;
+            border-radius: 6px !important;
         }
         .stProgress > div > div {
-            background-color: var(--border) !important;
-            border-radius: 4px !important;
-        }
-
-        /* ── Alerts ─────────────────────────────────────────────── */
-        [data-testid="stAlertContainer"] {
+            background-color: #dfeaf3 !important;
             border-radius: 6px !important;
         }
 
-        /* ── Inputs / Selects ────────────────────────────────────── */
+        [data-testid="stAlertContainer"] {
+            border-radius: 10px !important;
+            border: 1px solid var(--border) !important;
+        }
+
         .stTextInput input, .stSelectbox div[data-baseweb="select"] > div {
             background-color: var(--surface) !important;
             border-color: var(--border) !important;
             color: var(--text) !important;
-            border-radius: 6px !important;
+            border-radius: 10px !important;
+            box-shadow: none !important;
         }
-        .stRadio label { color: var(--text) !important; }
-        .stRadio [data-testid="stMarkdownContainer"] p { color: var(--text) !important; }
+        .stRadio label, .stRadio [data-testid="stMarkdownContainer"] p { color: var(--text) !important; }
 
-        /* ── Answer feedback boxes ──────────────────────────────── */
         .opt-correct {
-            background: rgba(0,182,18,0.12);
+            background: rgba(0,182,18,0.10);
             border-left: 4px solid var(--accent);
-            color: #b6f5b9;
+            color: #1a5d1e;
             padding: 12px 16px;
-            border-radius: 0 6px 6px 0;
+            border-radius: 0 8px 8px 0;
             margin: 6px 0;
-            font-size: 0.97rem;
+            font-size: 0.96rem;
+            font-weight: 600;
         }
         .opt-wrong {
-            background: rgba(231,76,60,0.12);
+            background: rgba(231,76,60,0.08);
             border-left: 4px solid var(--danger);
-            color: #f5b6b0;
+            color: #9f2d2d;
             padding: 12px 16px;
-            border-radius: 0 6px 6px 0;
+            border-radius: 0 8px 8px 0;
             margin: 6px 0;
-            font-size: 0.97rem;
+            font-size: 0.96rem;
+            font-weight: 600;
         }
         .opt-neutral {
-            background: rgba(30,48,64,0.5);
+            background: #f1f5f9;
             border-left: 4px solid var(--border);
             color: var(--muted);
             padding: 12px 16px;
-            border-radius: 0 6px 6px 0;
+            border-radius: 0 8px 8px 0;
             margin: 6px 0;
-            font-size: 0.97rem;
+            font-size: 0.96rem;
         }
 
-        /* ── Category pill ──────────────────────────────────────── */
         .cat-pill {
             display: inline-block;
-            background: rgba(0,182,18,0.12);
+            background: var(--accent-soft);
             color: var(--accent);
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
+            letter-spacing: 0.08em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
         }
 
-        /* ── Question card ──────────────────────────────────────── */
         .q-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 28px 32px 20px 32px;
+            border-radius: 14px;
+            padding: 28px 30px 18px 30px;
             margin: 16px 0 20px 0;
+            box-shadow: 0 8px 18px var(--shadow);
         }
-        .q-card h3 { color: var(--text) !important; font-size: 1.2rem !important;
-                     font-weight: 700 !important; line-height: 1.5 !important; margin: 0 !important; }
+        .q-card h3 {
+            color: var(--text) !important;
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+            line-height: 1.5 !important;
+            margin: 0 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -396,15 +384,18 @@ def render_welcome():
 
     # ── Hero ────────────────────────────────────────────────────────────────
     st.markdown("""
-        <div style="text-align:center;padding:44px 0 28px 0">
-          <div style="font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
-                      color:#00B612;margin-bottom:14px;font-weight:700">LUMINUS ENERGY</div>
-          <div style="font-size:2.6rem;font-weight:900;color:#dde6ee;line-height:1.1;
-                      letter-spacing:-0.5px">Flex Knowledge Quiz</div>
-          <div style="color:#5a7a90;margin-top:12px;font-size:0.95rem;max-width:440px;
-                      margin-left:auto;margin-right:auto;line-height:1.6">
-            Build product fluency. Speed rounds drill recall.<br>
-            Study mode is for onboarding and deep review.
+        <div style="text-align:center;padding:42px 0 26px 0;max-width:760px;margin:0 auto;">
+          <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+                      color:#00B612;margin-bottom:12px;font-weight:800;font-family:'Nunito',sans-serif;">
+            LUMINUS ENERGY
+          </div>
+          <div style="font-size:3rem;font-weight:900;color:#26355e;line-height:1.05;
+                      letter-spacing:-0.04em;font-family:'Nunito',sans-serif;">
+            Flex Knowledge Quiz
+          </div>
+          <div style="color:#67758f;margin-top:14px;font-size:1rem;max-width:520px;
+                      margin-left:auto;margin-right:auto;line-height:1.6;font-family:'Mulish',sans-serif;">
+            Build product fluency with quick recall drills and structured study review.
           </div>
         </div>
     """, unsafe_allow_html=True)
@@ -420,17 +411,18 @@ def render_welcome():
     )
     is_study = mode_choice.startswith("📚")
 
+    language = st.selectbox("Language", ["English", "Nederlands", "Français"], index=0)
+    st.session_state["language"] = language
+    all_questions = load_questions(language)
+    categories = ["All"] + sorted({q["category"] for q in all_questions})
+
     # ── Config row ───────────────────────────────────────────────────────────
     if is_study:
-        col_name, col_cat = st.columns([3, 2])
+        col_cat = st.columns([1])[0]
         duration_label = "Study mode"
     else:
-        col_name, col_cat, col_dur = st.columns([3, 2, 2])
+        col_cat, col_dur = st.columns([2, 2])
 
-    with col_name:
-        name = st.text_input("Your name", max_chars=30, placeholder="Enter your name…",
-                              label_visibility="collapsed")
-        st.caption("Your name")
     with col_cat:
         category = st.selectbox("Category", categories, label_visibility="collapsed")
         st.caption("Category")
@@ -452,36 +444,13 @@ def render_welcome():
 
     st.divider()
 
-    # ── Leaderboard ──────────────────────────────────────────────────────────
-    scores = load_scores()
-    if scores:
-        st.markdown("""
-            <div style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;
-                        color:#00B612;font-weight:700;margin-bottom:12px">🏆 LEADERBOARD</div>
-        """, unsafe_allow_html=True)
-        hcols = st.columns([3, 1, 1, 2])
-        for h, c in zip(["Player", "Score", "Accuracy", "Date"], hcols):
-            c.markdown(f"<span style='color:#5a7a90;font-size:0.75rem;text-transform:uppercase;"
-                       f"letter-spacing:0.8px'>{h}</span>", unsafe_allow_html=True)
-        medals = ["🥇", "🥈", "🥉"]
-        for i, s in enumerate(scores[:TOP_N], 1):
-            icon = medals[i - 1] if i <= 3 else f"<span style='color:#5a7a90'>{i}.</span>"
-            dcols = st.columns([3, 1, 1, 2])
-            dcols[0].markdown(f"{icon} **{s['name']}**", unsafe_allow_html=True)
-            dcols[1].markdown(f"**{s['score']}**")
-            dcols[2].markdown(f"{s['pct']}%")
-            dcols[3].markdown(f"<span style='color:#5a7a90;font-size:0.85rem'>{s['date']}</span>",
-                              unsafe_allow_html=True)
-        st.divider()
-
     btn_label = "Start Study Session  →" if is_study else "Start Quiz  →"
     if st.button(
         btn_label,
-        disabled=not (name or "").strip(),
         type="primary",
         use_container_width=True,
     ):
-        start_game(name.strip(), category, duration_label)
+        start_game(language, category, duration_label)
         st.rerun()
 
 
@@ -590,14 +559,14 @@ def render_finished():
     total = len(answered)
     pct = (score / total * 100) if total > 0 else 0
     end_t = st.session_state.game_end_time or time.time()
-    el = end_t - st.session_state.start_time
+    _ = end_t - st.session_state.start_time
     is_study = st.session_state.study_mode
 
     if st.session_state.finish_reason == "completed":
         st.markdown("## ⚡ All done!")
     else:
         st.markdown("## ⏱ Time's Up!")
-    st.markdown(f"**{st.session_state.player_name}** · {st.session_state.duration_label}")
+    st.markdown(f"## Practice session · {st.session_state.duration_label}")
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Correct", score)
@@ -621,15 +590,8 @@ def render_finished():
         else:
             st.error("Keep at it — go back to the FAQ and replay until you hit 70%+.")
 
-    # Leaderboard only for speed rounds; save only once
-    if not is_study:
-        if not st.session_state.score_saved:
-            scores = save_score(st.session_state.player_name, score, total, pct, el)
-            st.session_state.score_saved = True
-        else:
-            scores = load_scores()
-    else:
-        scores = None
+    # Practice-only view: no leaderboard and no competition metrics.
+    scores = None
 
     # Category breakdown
     if answered:
@@ -667,19 +629,8 @@ def render_finished():
                 if a.get("explanation"):
                     st.info(f"💡 {a['explanation']}")
 
-    # Leaderboard (speed rounds only)
-    if scores:
-        st.divider()
-        st.markdown("### 🏆 Leaderboard")
-        medals = ["🥇", "🥈", "🥉"]
-        for i, s in enumerate(scores[:TOP_N], 1):
-            icon = medals[i - 1] if i <= 3 else f"{i}."
-            st.markdown(
-                f"{icon} **{s['name']}** — {s['score']} correct ({s['pct']}%) · {s['date']}"
-            )
-
     st.divider()
-    if st.button("Play Again", type="primary", use_container_width=True):
+    if st.button("Practice Again", type="primary", use_container_width=True):
         for key in list(st.session_state.keys()):
             del st.session_state[key]
         st.rerun()
